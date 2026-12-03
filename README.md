@@ -46,6 +46,22 @@
 - **🔄 热插拔自愈**：插拔、切模式、后台往返自动恢复，黑屏有看门狗兜底
 - **🔍 全链路诊断**：`uvc_diag.txt` 记录每一步状态，无需 logcat 即可定位问题
 
+---
+
+## 📸 成果展示
+
+<p align="center">
+  <img src="screenshots/monitor-and-phone.jpg" width="820" alt="HDMI 信号源同时显示在显示器与手机"><br>
+  <sub>HDMI 信号源经采集卡同时输出到显示器与手机，手机端叠加索尼原生监看工具</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/monitoring-tools.jpg" width="820" alt="网格线、波形、伪色、斑马线"><br>
+  <sub>网格线 / 框线 / 波形 / 伪色 / 斑马线 实时生效，左侧为分辨率、帧率与 USB 音频状态</sub>
+</p>
+
+**测试环境**：realme Neo8（RMX8899，ColorOS 17.0.1，第五代骁龙 8，12 GB）+ MacroSilicon MS2109 采集卡（USB 2.0 / UVC + UAC）
+
 > [!IMPORTANT]
 > **本仓库只提供「修改方法 + 修改代码」，不提供、也不分发任何 APK、dex、原生库或原版应用。**
 > 你需要自行获取原版 `External Monitor 8.0.A.0.6`，按 [docs/02-build.md](docs/02-build.md) 在自己的机器上构建。
@@ -278,6 +294,8 @@ apksigner sign --min-sdk-version 31 --v1 false --v2 true --v3 true \
 ExternalMonitor-UVC/
 ├── README.md                    # 中文说明（本文档）
 ├── README.en.md                 # English README
+├── NOTICE.md                    # 版权与「不分发 APK」声明
+├── screenshots/                 # 成果展示截图
 ├── AGENTS.md                    # AI Agent 执行规范（含红线与检查清单）
 ├── docs/
 │   ├── 01-architecture.md       # 架构、时序、反射注入点

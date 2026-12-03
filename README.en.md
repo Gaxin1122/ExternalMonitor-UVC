@@ -46,6 +46,22 @@ The stock UI, settings, recording state machine and error dialogs are all preser
 - **🔄 Self-healing hot-plug** — plug/unplug, mode switching and background round trips recover automatically
 - **🔍 End-to-end diagnostics** — `uvc_diag.txt` records every step; no logcat needed
 
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="screenshots/monitor-and-phone.jpg" width="820" alt="HDMI source shown on both the monitor and the phone"><br>
+  <sub>An HDMI source fed through the capture card to a monitor and the phone simultaneously, with Sony's native monitoring tools overlaid</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/monitoring-tools.jpg" width="820" alt="Grid, waveform, false color and zebra"><br>
+  <sub>Grid / frame lines / waveform / false color / zebra all active; resolution, frame rate and USB audio status on the left</sub>
+</p>
+
+**Test setup**: realme Neo8 (RMX8899, ColorOS 17.0.1, Snapdragon 8 Gen 5, 12 GB) + MacroSilicon MS2109 capture card (USB 2.0 / UVC + UAC)
+
 > [!IMPORTANT]
 > **This repository ships the method and the code only. It does not contain or distribute any APK, dex, native library or the original app.**
 > Obtain stock `External Monitor 8.0.A.0.6` yourself and build it locally following [docs/02-build.md](docs/02-build.md).
@@ -283,6 +299,7 @@ ExternalMonitor-UVC/
 ├── README.en.md                 # English README (this file)
 ├── AGENTS.md                    # AI agent execution spec (constraints and checklist)
 ├── NOTICE.md                    # Copyright and "no binary distribution" notice
+├── screenshots/                 # Screenshots
 ├── docs/
 │   ├── 01-architecture.md       # Architecture, sequencing, reflection injection points
 │   ├── 02-build.md              # Toolchain, build scripts, artifact verification
