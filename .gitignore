@@ -1,0 +1,17 @@
+dec/
+dec_orig/
+dec_test/
+framework/
+*.apk
+*.dex
+*.so
+*.jar
+classes/
+work/
+tmp/
+*.keystore
+*.pk8
+*.der
+*.pem
+__pycache__/
+.DS_Store
