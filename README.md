@@ -13,6 +13,8 @@
   <img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E5%86%85%E5%AE%B9-%E6%96%B9%E6%B3%95%20%2B%20%E4%BB%A3%E7%A0%81-orange?style=flat-square" height="20" alt="发布内容">
 </p>
 
+[**简体中文**](README.md) · [English](README.en.md)
+
 [架构](#-技术实现路径) · [修改方法](#-修改方法总览) · [AI Agent 入口](#-如果你是-ai-agent请看这里) · [功能进度](#-功能进度) · [测试方法](#-测试方法) · [踩坑史](#-坑位清单按出现顺序) · [开发者说明](#️-开发者说明)
 
 </div>
@@ -274,7 +276,8 @@ apksigner sign --min-sdk-version 31 --v1 false --v2 true --v3 true \
 
 ```text
 ExternalMonitor-UVC/
-├── README.md                    # 本文档
+├── README.md                    # 中文说明（本文档）
+├── README.en.md                 # English README
 ├── AGENTS.md                    # AI Agent 执行规范（含红线与检查清单）
 ├── docs/
 │   ├── 01-architecture.md       # 架构、时序、反射注入点
