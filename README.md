@@ -4,13 +4,13 @@
 
 **让索尼 External Monitor 在任意 Android 手机上驱动标准 UVC 采集卡**
 
-无需 Camera2 外接相机支持 · 保留原版全部界面与辅助功能 · 单 APK 直接安装
+无需 Camera2 外接相机支持 · 保留原版全部界面与辅助功能 · 不改系统、单应用内生效
 
 <p>
   <img src="https://img.shields.io/badge/适用平台-Android%2011%2B%20(arm64)-black?style=flat-square" height="20" alt="平台">
   <img src="https://img.shields.io/badge/原版版本-8.0.A.0.6-blue?style=flat-square" height="20" alt="版本">
   <img src="https://img.shields.io/badge/补丁集-v32-green?style=flat-square" height="20" alt="补丁集">
-  <img src="https://img.shields.io/badge/许可证-Apache--2.0%20%2B%20%E8%A1%8D%E7%94%9F%E5%B7%A5%E4%BD%9C-orange?style=flat-square" height="20" alt="许可">
+  <img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E5%86%85%E5%AE%B9-%E6%96%B9%E6%B3%95%20%2B%20%E4%BB%A3%E7%A0%81-orange?style=flat-square" height="20" alt="发布内容">
 </p>
 
 [架构](#-技术实现路径) · [修改方法](#-修改方法总览) · [AI Agent 入口](#-如果你是-ai-agent请看这里) · [功能进度](#-功能进度) · [测试方法](#-测试方法) · [踩坑史](#-坑位清单按出现顺序) · [开发者说明](#️-开发者说明)
@@ -56,7 +56,7 @@
 > [!IMPORTANT]
 > **执行入口**：[AGENTS.md](AGENTS.md) — 包含完整检查清单、命令顺序、安全红线。
 > **实施步骤**：[docs/02-build.md](docs/02-build.md)（构建）→ [docs/03-patches.md](docs/03-patches.md)（补丁）→ [docs/04-testing.md](docs/04-testing.md)（验证）。
-> **源码**：[src/](src/) 下的 4 个 Java 类可直接编译，无需重写。
+> **源码**：[src/](src/) 下的 3 个自研 Java 类 + 2 个新增 smali 类可直接使用，无需重写。
 
 **关键约束（违反必然失败）**：
 
@@ -77,7 +77,7 @@
 | 改 HAL / 系统层 | ❌ | 需要 root 与定制 ROM |
 | **在应用内替换相机后端** | ✅ | 采用：保留索尼全部 UI，只替换 `mCamera` 的实现 |
 
-### 关键接口（索尼侧只有 5 个触点）
+### 关键接口（索尼侧核心触点）
 
 | 触点 | 位置 | 作用 |
 |---|---|---|
@@ -86,6 +86,8 @@
 | `stopRecord()` | `MonitorProFragment` | 转发给 `UvcRecorder.stop()` |
 | `dispatchTouchEvent()` | `MonitorProActivity` | 包一层 try/catch，避免第三方库异常炸掉主线程 |
 | `getPreviewSize()` | `ZoomController` | 空指针保护（预览未就绪时点击画面会崩） |
+| `isExternalCamera()` | `ConnectionController` | 让索尼接受不存在的 UVC 相机 ID |
+| 分辨率查询 | `Capability` | 空数组回退 1920×1080，避免查能力时崩溃 |
 
 ### 数据流
 
@@ -115,8 +117,8 @@ USBMonitor 检测设备 → 申请权限 → openDevice → UVCCamera.setPreview
 |---|---|---|
 | 新增 Java 类 | `UvcPreviewBridge`(1134行) / `UvcRecorder`(853) / `UvcStreamer`(450) | `classes3.dex` |
 | 新增 smali 类 | `UvcCamera2` / `UvcCapability` | `classes2.dex` |
-| Sony 侧补丁 | 6 处 smali | 见 [docs/03-patches.md](docs/03-patches.md) |
-| pedro 侧补丁 | 5 处 smali（PCM 探针、编码器入口） | 同上 |
+| Sony 侧补丁 | 8 个文件 | 见 [docs/03-patches.md](docs/03-patches.md) |
+| pedro 侧补丁 | 4 个文件（PCM 探针、编码器入口） | 同上 |
 | 原生库 | `libUVCCamera/libuvc/libusb100/libjpeg-turbo1500`（arm64） | `lib/arm64-v8a/` |
 | 资源 | **原样沿用原版** | 不重建 |
 | 机器可应用补丁 | 14 文件 / 21 处替换 / 2 个新增类 | [`patches/`](patches/) |
@@ -277,7 +279,7 @@ ExternalMonitor-UVC/
 ├── docs/
 │   ├── 01-architecture.md       # 架构、时序、反射注入点
 │   ├── 02-build.md              # 工具链、构建脚本、产物校验
-│   ├── 03-patches.md            # 11 处 smali 补丁的锚点与替换代码
+│   ├── 03-patches.md            # 16 个补丁的设计意图与关键片段
 │   ├── 04-testing.md            # 测试矩阵、诊断判读
 │   ├── 05-troubleshooting.md    # 17 个坑的完整分析
 │   └── 06-roadmap-and-limits.md # 60fps 可行性、多 ABI、已知限制
